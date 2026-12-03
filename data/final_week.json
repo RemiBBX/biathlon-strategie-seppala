@@ -1,0 +1,129 @@
+{
+  "site": "Col des Aiguilles",
+  "stadium_altitude_m": 1610,
+  "program": [
+    {
+      "race_id": "R37",
+      "format": "individual",
+      "date": "2027-03-18",
+      "distance_km": 20.0,
+      "forecast": {
+        "air_temp_c": -6.0,
+        "wind_ms": 4.6,
+        "snow": "froide/sèche ou transformée probable"
+      }
+    },
+    {
+      "race_id": "R38",
+      "format": "sprint",
+      "date": "2027-03-20",
+      "distance_km": 9.999,
+      "forecast": {
+        "air_temp_c": -5.0,
+        "wind_ms": 1.9,
+        "snow": "froide/sèche ou transformée probable"
+      }
+    },
+    {
+      "race_id": "R39",
+      "format": "pursuit",
+      "date": "2027-03-21",
+      "distance_km": 12.5,
+      "forecast": {
+        "air_temp_c": -6.0,
+        "wind_ms": 2.2,
+        "snow": "froide/sèche ou transformée probable"
+      }
+    },
+    {
+      "race_id": "R40",
+      "format": "mass_start",
+      "date": "2027-03-22",
+      "distance_km": 15.0,
+      "forecast": {
+        "air_temp_c": -9.0,
+        "wind_ms": 1.3,
+        "snow": "froide/sèche ou transformée probable"
+      }
+    }
+  ],
+  "rules": {
+    "points_by_rank": [
+      90,
+      75,
+      60,
+      50,
+      45,
+      40,
+      36,
+      34,
+      32,
+      31,
+      30,
+      29,
+      28,
+      27,
+      26,
+      25,
+      24,
+      23,
+      22,
+      21,
+      20,
+      19,
+      18,
+      17,
+      16,
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "pursuit": "60 premiers du sprint, départ selon le retard au sprint (arrondi 0,1 s)",
+    "mass_start": "30 partants : top 25 du général avant la course + 5 meilleurs non qualifiés aux points de l'étape",
+    "penalty": "tour de 150 m par cible manquée ; Individuelle : 60 s par cible manquée"
+  },
+  "athletes": {
+    "A": {
+      "athlete_id": "ATH782",
+      "name": "Bohdan Boyko",
+      "general_rank": 4,
+      "points": 1326,
+      "gap_to_leader": 395,
+      "gap_to_10th": -352,
+      "gap_to_25th": -581,
+      "objective": "Finir sur le podium du classement général."
+    },
+    "B": {
+      "athlete_id": "ATH426",
+      "name": "Alvar Åkerman",
+      "general_rank": 13,
+      "points": 936,
+      "gap_to_leader": 785,
+      "gap_to_10th": 38,
+      "gap_to_25th": -191,
+      "objective": "Finir la saison dans le top 10 du classement général."
+    },
+    "C": {
+      "athlete_id": "ATH883",
+      "name": "Joonas Seppälä",
+      "general_rank": 32,
+      "points": 339,
+      "gap_to_leader": 1382,
+      "gap_to_10th": 635,
+      "gap_to_25th": 406,
+      "objective": "Être qualifié pour la Mass Start du dimanche (30 partants)."
+    }
+  }
+}

@@ -1,0 +1,18 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.ruff_cache/
+.pytest_cache/
+
+# Données volumineuses (fournies séparément)
+data/timeseries/
