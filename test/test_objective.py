@@ -1,8 +1,8 @@
-from biathlon import load, qualification
+from biathlon import load, objective
 
 
 def _table():
-    return qualification.weekend_table(load.load_results(), load.load_races())
+    return objective.weekend_table(load.load_results(), load.load_races())
 
 
 def test_seuils_connus():
@@ -13,7 +13,7 @@ def test_seuils_connus():
     assert round(seuils.mean(), 1) == 51.2
 
 
-def test_seppala_une_seule_qualification():
+def test_seppala_une_seule_objective():
     t = _table()
     sep = t[t.athlete_id == "ATH883"]
     assert sep["qualified_ms"].sum() == 1

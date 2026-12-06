@@ -3,7 +3,7 @@
 import pandas as pd
 
 from biathlon import ATHLETE_ID
-from biathlon.qualification import N_TOP_GENERAL
+from biathlon.objective import N_TOP_GENERAL
 
 
 def build_groups(standings: pd.DataFrame, athlete_id: str = ATHLETE_ID,
@@ -25,3 +25,12 @@ def build_groups(standings: pd.DataFrame, athlete_id: str = ATHLETE_ID,
                        .nsmallest(n_peers, "d")["athlete_id"].tolist(),
         "rivals": others.loc[others["rank"] > N_TOP_GENERAL, "athlete_id"].tolist(),
     }
+
+
+def comparison_groups(standings: pd.DataFrame, athlete_id: str = ATHLETE_ID) -> dict[str, list[str]]:
+    """Les 4 séries des comparaisons simples, dans l'ordre d'affichage :
+    peloton (tous sauf lui), élite, proches au classement, et l'athlète lui-même."""
+    g = build_groups(standings, athlete_id)
+    others = standings.loc[standings["athlete_id"] != athlete_id, "athlete_id"].tolist()
+    return {"Peloton": others, "Élite (top 10)": g["elite"],
+            "Proches (10)": g["peers"], "Seppälä": [athlete_id]}

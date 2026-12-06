@@ -1,4 +1,4 @@
-"""Règle de qualification à la Mass Start, reconstruite sur les étapes passées.
+"""Notebook 02 — objectif : règle de qualification à la Mass Start, reconstruite sur les étapes passées.
 
 Règle : 30 partants = les 25 premiers du général AVANT la course (donc après
 l'Individuelle, le Sprint et la Poursuite de l'étape) + les 5 meilleurs

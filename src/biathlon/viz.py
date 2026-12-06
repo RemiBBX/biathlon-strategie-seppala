@@ -9,9 +9,10 @@ import matplotlib.pyplot as plt
 from biathlon.load import OUTPUTS
 
 ATHLETE = "#257de0"   # Seppälä (bleu, catégorie 1)
-COMPARE = "#f47230"   # groupe de comparaison mis en avant (orange, catégorie 2)
-SECOND = "#00b894"    # 3e série si besoin (aqua, catégorie 3)
-FIELD = "#b3b3b3"     # reste du peloton
+COMPARE = "#f47230"   # Élite (top 10) : réservé à ce groupe (orange)
+SECOND = "#00b894"    # Proches (10) : réservé à ce groupe (vert)
+FIELD = "#b3b3b3"     # Peloton, et toute série neutre
+ATHLETE_LIGHT = "#9cc4f0"  # Seppälä, variante secondaire (même athlète, autre version ou position)
 TEXT = "#191919"
 TEXT_2 = "#666666"
 GRID = "#e6e6e6"
@@ -47,3 +48,7 @@ def save(fig, name: str) -> None:
     """Enregistre la figure dans outputs/figures/ pour la présentation."""
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG_DIR / f"{name}.png", bbox_inches="tight", dpi=150)
+
+# Couleur fixe par groupe de comparaison (cf. groups.comparison_groups)
+GROUP_COLORS = {"Peloton": FIELD, "Élite (top 10)": COMPARE,
+                "Proches (10)": SECOND, "Seppälä": ATHLETE}

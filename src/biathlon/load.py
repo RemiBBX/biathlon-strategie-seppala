@@ -44,11 +44,12 @@ def load_course_profiles() -> pd.DataFrame:
     return pd.read_csv(DATA / "course_profiles.csv")
 
 
-def load_timeseries(race_id: str) -> pd.DataFrame:
+def load_timeseries(race_id: str, columns: list[str] | None = None) -> pd.DataFrame:
     """Série 1 Hz d'UNE course (ex. 'R01'). Nécessite pyarrow ou fastparquet.
     On charge course par course : les 36 fichiers font ~84 Mo compressés,
-    bien plus une fois en mémoire."""
-    return pd.read_parquet(DATA / "timeseries" / f"{race_id}.parquet")
+    bien plus une fois en mémoire. C'est pourquoi on ne charge que les colonnes
+    nécessaires."""
+    return pd.read_parquet(DATA / "timeseries" / f"{race_id}.parquet", columns=columns)
 
 
 def load_final_week() -> dict:
