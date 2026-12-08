@@ -4,33 +4,6 @@ Objectif du coureur : se qualifier pour la Mass Start du dernier jour. Le top 25
 
 Énoncé : [enonce/ENONCE.md](enonce/ENONCE.md). Dictionnaire des données : [enonce/DICTIONNAIRE.md](enonce/DICTIONNAIRE.md).
 
-## Résultats en bref
-
-| Résultat | Valeur | Source |
-|---|---|---|
-| Points d'étape nécessaires | environ 53 pour une chance sur deux, 60 pour 80 % | 06 |
-| Points marqués avec ses rangs habituels | environ 40 | 06 |
-| Probabilité de qualification sans stratégie | 32 % (intervalle à 80 % : 19 % à 47 %) | 06, 07 |
-| Probabilité avec la stratégie (respiration, FC -2 points à l'arrivée au tir) | 40 % (25 % à 56 %) | 07 |
-| Gain de la stratégie | environ +7 points (+6 à +9), si la baisse de FC est obtenue | 07 |
-| Calibration du simulateur dans sa zone | 28 % prédit contre 13 % observé : probabilités à lire comme une borne haute | 06 |
-| Pendant la course | il remonte : +7 places entre le 1er tir et l'arrivée en Sprint (peloton : 0), +3 à 4 au dernier tir debout | 03 |
-| Repère au tir | 155 à 160 bpm en entrant au pas de tir (FC max 190) | 07 |
-
-Stratégie retenue : la qualification se joue au tir, pas à ski. Il ne faut pas ralentir avant le tir, car cela coûte plus en ski que ce que cela fait gagner au tir. La FC se contrôle par la respiration dans la descente vers le stade. L'Individuelle et le Sprint sont les courses clés, et des plans B donnent le rang à viser après chaque course.
-
-## Démarche
-
-Les relations sont mesurées sur le peloton, où les données suffisent. On vérifie ensuite que Seppälä ne s'en écarte pas, puis on les combine dans un simulateur pour tester des stratégies qui portent sur ses points forts. Seppälä est toujours comparé à trois groupes : le peloton, l'élite (top 10) et ses proches au général (10 athlètes).
-
-| Étape | Méthode |
-|---|---|
-| Profil | Temps de course décomposé en ski + pas de tir + pénalités ; ski en % d'écart au médian de la course |
-| Modèle de tir | Régression logistique (statsmodels) : FC à l'arrivée par position, vent, niveau propre à chaque athlète |
-| Modèle de ski | Régressions linéaires : effet de la vitesse d'approche sur la FC à l'arrivée, fatigue tour après tour |
-| Simulateur | Monte-Carlo du week-end (forme du jour à ski, fautes binomiales, Poursuite partant des écarts du Sprint, règle de qualification), calibré sur les 9 étapes de la saison |
-| Incertitude | 200 tirages des paramètres (coefficients du modèle de tir, niveaux de ski), toutes les stratégies jugées sur les mêmes week-ends simulés |
-
 ## Installation
 
 Prérequis : [uv](https://docs.astral.sh/uv/) et Python 3.13.
@@ -63,6 +36,33 @@ uv run jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
 | 07_strategie | Effet de la stratégie et son incertitude, objectifs course par course, plans B, repères pour le coureur (courses exemples, plage de FC), message au coureur |
 
 Les figures sont écrites dans outputs/figures/. La présentation (25 slides, notes de l'orateur incluses) est [outputs/presentation_seppala.pptx](outputs/presentation_seppala.pptx).
+
+## Résultats en bref
+
+| Résultat | Valeur | Source |
+|---|---|---|
+| Points d'étape nécessaires | environ 53 pour une chance sur deux, 60 pour 80 % | 06 |
+| Points marqués avec ses rangs habituels | environ 40 | 06 |
+| Probabilité de qualification sans stratégie | 32 % (intervalle à 80 % : 19 % à 47 %) | 06, 07 |
+| Probabilité avec la stratégie (respiration, FC -2 points à l'arrivée au tir) | 40 % (25 % à 56 %) | 07 |
+| Gain de la stratégie | environ +7 points (+6 à +9), si la baisse de FC est obtenue | 07 |
+| Calibration du simulateur dans sa zone | 28 % prédit contre 13 % observé : probabilités à lire comme une borne haute | 06 |
+| Pendant la course | il remonte : +7 places entre le 1er tir et l'arrivée en Sprint (peloton : 0), +3 à 4 au dernier tir debout | 03 |
+| Repère au tir | 155 à 160 bpm en entrant au pas de tir (FC max 190) | 07 |
+
+Stratégie retenue : la qualification se joue au tir, pas à ski. Il ne faut pas ralentir avant le tir, car cela coûte plus en ski que ce que cela fait gagner au tir. La FC se contrôle par la respiration dans la descente vers le stade. L'Individuelle et le Sprint sont les courses clés, et des plans B donnent le rang à viser après chaque course.
+
+## Démarche
+
+Les relations sont mesurées sur le peloton, où les données suffisent. On vérifie ensuite que Seppälä ne s'en écarte pas, puis on les combine dans un simulateur pour tester des stratégies qui portent sur ses points forts. Seppälä est toujours comparé à trois groupes : le peloton, l'élite (top 10) et ses proches au général (10 athlètes).
+
+| Étape | Méthode |
+|---|---|
+| Profil | Temps de course décomposé en ski + pas de tir + pénalités ; ski en % d'écart au médian de la course |
+| Modèle de tir | Régression logistique (statsmodels) : FC à l'arrivée par position, vent, niveau propre à chaque athlète |
+| Modèle de ski | Régressions linéaires : effet de la vitesse d'approche sur la FC à l'arrivée, fatigue tour après tour |
+| Simulateur | Monte-Carlo du week-end (forme du jour à ski, fautes binomiales, Poursuite partant des écarts du Sprint, règle de qualification), calibré sur les 9 étapes de la saison |
+| Incertitude | 200 tirages des paramètres (coefficients du modèle de tir, niveaux de ski), toutes les stratégies jugées sur les mêmes week-ends simulés |
 
 ## Organisation du code
 
