@@ -108,3 +108,35 @@ def label_groups(athlete_ids: pd.Index, groups: dict[str, list[str]],
     lab[lab.index.isin(groups["elite"])] = "Élite (top 10)"
     lab[lab.index == athlete_id] = "Seppälä"
     return lab
+
+
+def ranks_during_race(results: pd.DataFrame, shots: pd.DataFrame, races: pd.DataFrame) -> pd.DataFrame:
+    """Rang provisoire à chaque passage au tir, une ligne par (course, athlète classé, passage).
+
+    Individuelle, Sprint et Poursuite seulement. Les temps sont ramenés sur une base commune :
+    - temps de course de l'athlète (range_arrival_race_s), plus son retard de départ en Poursuite ;
+    - en Individuelle, les 60 s par faute sont ajoutées au fil de la course (et non à l'arrivée).
+    rank_in : rang à l'entrée du pas de tir ; rank_out : rang à la sortie, pénalité du passage
+    comprise (60 s par faute en Individuelle, PENALTY_LOOP_S par tour de pénalité sinon) ;
+    rank_final : rang officiel.
+    """
+    fmt = races.set_index("race_id")["format"]
+    fin = results.loc[results["status"] == "FIN", ["race_id", "athlete_id", "start_offset_s", "rank"]]
+    b = (shots.groupby(["race_id", "athlete_id", "bout"])
+         .agg(arrival_s=("range_arrival_race_s", "first"), range_s=("range_time_s", "first"),
+              misses=("hit", lambda h: (1 - h).sum()))
+         .reset_index()
+         .merge(fin, on=["race_id", "athlete_id"]))
+    b["format"] = b["race_id"].map(fmt)
+    b = b[b["format"].isin(PENALTY_S)].sort_values(["race_id", "athlete_id", "bout"])
+
+    penalty = b["format"].map(PENALTY_S)
+    misses_before = b.groupby(["race_id", "athlete_id"])["misses"].cumsum() - b["misses"]
+    t_in = b["arrival_s"] + b["start_offset_s"].where(b["format"] == "pursuit", 0)
+    t_in = t_in + (INDIVIDUAL_PENALTY_S * misses_before).where(b["format"] == "individual", 0)
+    b["rank_in"] = t_in.groupby([b["race_id"], b["bout"]]).rank()
+    t_out = t_in + b["range_s"] + penalty * b["misses"]
+    b["rank_out"] = t_out.groupby([b["race_id"], b["bout"]]).rank()
+    b["last_bout"] = b["bout"] == b.groupby("race_id")["bout"].transform("max")
+    return b.rename(columns={"rank": "rank_final"})[
+        ["race_id", "format", "athlete_id", "bout", "last_bout", "misses", "rank_in", "rank_out", "rank_final"]]

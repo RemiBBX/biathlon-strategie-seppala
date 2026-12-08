@@ -16,3 +16,6 @@ __pycache__/
 
 # Données volumineuses (fournies séparément)
 data/timeseries/
+
+# Fichiers verrou Office (PowerPoint ouvert)
+~$*

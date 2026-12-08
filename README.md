@@ -14,6 +14,8 @@ Objectif du coureur : se qualifier pour la Mass Start du dernier jour. Le top 25
 | Probabilité avec la stratégie (respiration, FC -2 points à l'arrivée au tir) | 40 % (25 % à 56 %) | 07 |
 | Gain de la stratégie | environ +7 points (+6 à +9), si la baisse de FC est obtenue | 07 |
 | Calibration du simulateur dans sa zone | 28 % prédit contre 13 % observé : probabilités à lire comme une borne haute | 06 |
+| Pendant la course | il remonte : +7 places entre le 1er tir et l'arrivée en Sprint (peloton : 0), +3 à 4 au dernier tir debout | 03 |
+| Repère au tir | 155 à 160 bpm en entrant au pas de tir (FC max 190) | 07 |
 
 Stratégie retenue : la qualification se joue au tir, pas à ski. Il ne faut pas ralentir avant le tir, car cela coûte plus en ski que ce que cela fait gagner au tir. La FC se contrôle par la respiration dans la descente vers le stade. L'Individuelle et le Sprint sont les courses clés, et des plans B donnent le rang à viser après chaque course.
 
@@ -54,13 +56,13 @@ uv run jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
 |---|---|
 | 01_audit | Qualité des données, contrôles de cohérence entre tables |
 | 02_objective | Règle de qualification reconstruite sur la saison, seuil historique, référence simple |
-| 03_strategie_macro | Profil du coureur (ski, tir, formats) comparé aux trois groupes |
+| 03_strategie_macro | Profil du coureur (ski, tir, formats) comparé aux trois groupes, évolution de ses places pendant la course |
 | 04_modele_tir | Modèle de tir : FC à l'arrivée, vent, position |
 | 05_modele_ski | Modèle de ski : approche du pas de tir, profil de la finale, fatigue, FC pendant le ski |
 | 06_simulateur | Simulateur : validation et calibration, probabilité de référence, leviers, retour sur ses courses |
-| 07_strategie | Effet de la stratégie et son incertitude, objectifs course par course, plans B, message au coureur |
+| 07_strategie | Effet de la stratégie et son incertitude, objectifs course par course, plans B, repères pour le coureur (courses exemples, plage de FC), message au coureur |
 
-Les figures sont écrites dans outputs/figures/. La sélection pour la présentation est dans [outputs/presentation_figures.md](outputs/presentation_figures.md).
+Les figures sont écrites dans outputs/figures/. La présentation (25 slides, notes de l'orateur incluses) est [outputs/presentation_seppala.pptx](outputs/presentation_seppala.pptx).
 
 ## Organisation du code
 
@@ -80,7 +82,7 @@ src/biathlon/
   viz.py              style et palette des graphiques (une couleur réservée par groupe)
 test/                 tests pytest
 notebooks/            analyse narrative, 01 à 07
-outputs/              figures et sélection pour la présentation
+outputs/              figures et présentation (.pptx)
 ```
 
 ## Limites principales
@@ -93,4 +95,8 @@ outputs/              figures et sélection pour la présentation
 
 ## Usage des outils d'IA
 
-Claude (Claude Code) a servi d'assistant : audit du code et des notebooks, propositions de structure et de modélisation, écriture d'une partie du code. Les choix d'analyse et leur interprétation ont été relus et validés par moi.
+La répartition du travail est la suivante.
+
+- La trame et les choix sont de moi : les questions posées, le périmètre (une stratégie construite autour du tir, l'approche du pas de tir, la fatigue tour par tour), les comparaisons systématiques au peloton, à l'élite et aux proches, les analyses à mener ou à écarter, les leviers testés, la stratégie retenue, les plans B, les repères donnés au coureur et le contenu de la présentation.
+- Le code est écrit par Claude (Claude Code), à partir de mes consignes : le paquet src/biathlon, les tests, les notebooks, les figures et la mise en forme de la présentation.
+- Claude a aussi servi de relecteur : audit des notebooks, vérification des chiffres, explication des méthodes. Ses propositions ont été retenues ou écartées par moi, et chaque résultat a été relu et interprété par moi.
