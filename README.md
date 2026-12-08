@@ -17,7 +17,7 @@ Données : les CSV et final_week.json sont versionnés dans data/. Les séries t
 
 ## Exécution
 
-Les notebooks s'exécutent dans l'ordre, sur le kernel du projet (.venv). Le 07 réutilise une figure du 05. Le 06 et le 07 prennent chacun quelques minutes (simulations, 200 tirages d'incertitude au 07). Les graines aléatoires sont fixées : deux exécutions donnent les mêmes chiffres.
+Les notebooks s'exécutent dans l'ordre, sur le kernel du projet (.venv). Les graines aléatoires sont fixées : deux exécutions donnent les mêmes chiffres.
 
 ```bash
 uv run jupyter lab notebooks/
